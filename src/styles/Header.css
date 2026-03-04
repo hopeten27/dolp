@@ -3,30 +3,30 @@
 /* Main Header Container */
 .header-container {
   position: fixed;
-  top: 16px;
-  right: 24px;
-  left: 296px; /* Sidebar width + padding */
-  height: 56px;
+  top: 0;
+  left: 260px; /* Sidebar width */
+  right: 17px; /* Account for scrollbar width */
+  height: 72px;
   background-color: #fff;
   display: flex;
   align-items: center;
   justify-content: space-between; /* Space between left and right */
-  padding: 0 20px;
-  border-radius: 16px;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  padding: 0 24px;
+  border-radius: 0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
   z-index: 900;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 /* Header when sidebar is collapsed */
 .header-container.sidebar-collapsed {
-  left: 96px; /* Collapsed sidebar width + padding */
+  left: 80px; /* Collapsed sidebar width */
 }
 
 /* Dark mode header */
 [data-theme="dark"] .header-container {
   background-color: #1a1a1a;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
 }
 
 /* Left Section - Breadcrumb */
@@ -330,8 +330,9 @@
 
 @media (max-width: 1200px) {
   .header-container {
-    left: 296px;
-    padding: 0 16px;
+    left: 260px;
+    padding: 0 20px;
+    height: 72px;
   }
 
   .header-search.modern-search {
@@ -341,7 +342,9 @@
 
 @media (max-width: 1024px) {
   .header-container {
-    left: 96px;
+    left: 80px;
+    padding: 0 16px;
+    height: 72px;
   }
 
   .header-search.modern-search {
@@ -379,8 +382,9 @@
 @media (max-width: 768px) {
   .header-container {
     left: 80px;
-    right: 12px;
-    padding: 0 12px;
+    right: 17px;
+    padding: 0 16px;
+    height: 64px;
   }
 
   .header-search.modern-search {
@@ -407,10 +411,9 @@
 @media (max-width: 480px) {
   .header-container {
     left: 70px;
-    right: 8px;
-    padding: 0 10px;
-    height: 50px;
-    border-radius: 12px;
+    right: 17px;
+    padding: 0 12px;
+    height: 56px;
   }
 
   .header-search.modern-search {

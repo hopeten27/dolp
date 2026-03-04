@@ -166,21 +166,15 @@ const IncidentPanel = () => {
   return (
     <div
       className={`incident-panel ${isDarkMode ? 'dark-mode' : ''}`}
-      style={{
-        padding: '24px',
-        background: isDarkMode ? '#121212' : '#f8f9fc',
-        color: isDarkMode ? '#d0d0d0' : '#1a237e',
-      }}
       data-theme={isDarkMode ? 'dark' : 'light'}
     >
       <div
         className={`incident-panel-header ${isDarkMode ? 'dark-mode' : ''}`}
         style={{
-          background: isDarkMode ? '#1a1a1a' : '#ffffff',
           borderRadius: '12px',
-          boxShadow: isDarkMode ? '0 4px 15px rgba(0, 0, 0, 0.3)' : '0 2px 12px rgba(0, 0, 0, 0.06)',
+          boxShadow: isDarkMode ? '0 2px 12px rgba(0, 0, 0, 0.3)' : '0 1px 3px rgba(0, 0, 0, 0.05)',
           border: isDarkMode ? '1px solid #303030' : '1px solid #eef0f7',
-          padding: '24px',
+          padding: '20px 24px',
           marginBottom: '16px',
         }}
       >
@@ -264,10 +258,11 @@ const IncidentPanel = () => {
       >
         <div
           style={{
-            background: isDarkMode ? '#1a1a1a' : '#ffffff',
-            padding: '16px',
             borderRadius: '12px',
             border: isDarkMode ? '1px solid #303030' : '1px solid #eef0f7',
+            flex: 1,
+            display: 'flex',
+            flexDirection: 'column',
           }}
         >
           {/* Add tabs for role-based filtering */}
@@ -275,7 +270,7 @@ const IncidentPanel = () => {
             <Tabs
               activeKey={activeTab}
               onChange={setActiveTab}
-              style={{ marginBottom: '16px' }}
+              style={{ marginBottom: '12px' }}
               id="tour-incident-tabs"
               items={getTabConfig(user?.role).map(tab => ({
                 key: tab.key,
@@ -283,7 +278,7 @@ const IncidentPanel = () => {
               }))}
             />
           )}
-          <div id="tour-incident-table">
+          <div id="tour-incident-table" style={{ flex: 1, overflow: 'auto' }}>
             <IncidentTable
               incidents={incidents}
               loading={loading}

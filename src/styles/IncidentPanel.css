@@ -69,9 +69,11 @@
 }
 
 .incident-panel {
-  padding: 32px;
+  padding: 16px 24px 24px 24px;
   background: var(--background-primary);
-  min-height: calc(100vh - 64px);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
   color: var(--text-primary);
 }
 
@@ -79,9 +81,9 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 24px;
+  margin-bottom: 16px;
   background: var(--background-secondary);
-  padding: 24px;
+  padding: 20px 24px;
   border-radius: 12px;
   box-shadow: 0 2px 12px var(--shadow-color);
 }
@@ -133,10 +135,6 @@
   border-radius: 2px;
 }
 
-.ant-tabs-content {
-  background: var(--background-secondary);
-}
-
 /* Responsive tab adjustments */
 @media (max-width: 768px) {
   .ant-tabs-tab {
@@ -151,14 +149,12 @@
   border-radius: var(--border-radius-lg);
   box-shadow: 0 2px 12px var(--shadow-color);
   overflow: hidden;
-  margin-bottom: 24px;
-  border: 1px solid var(--border-color);
+  morder: 1px solid var(--border-color);
 }
 
 .ant-table {
   background: var(--background-secondary) !important;
-  border-radius: var(--border-radius-lg);
-  overflow: hidden;
+  bverflow: hidden;
   font-family: var(--font-family);
 }
 
@@ -185,7 +181,6 @@
 .ant-table-tbody > tr > td {
   background: var(--background-secondary) !important;
   padding: 16px 24px;
-  border-bottom: 1px solid var(--table-border);
   color: var(--text-primary);
   font-size: 14px;
   transition: background var(--transition-duration) ease;
@@ -303,7 +298,6 @@
 .ant-modal-content {
   border-radius: 12px;
   padding: 0;
-  background: var(--background-secondary);
 }
 
 .ant-modal-header {
@@ -330,7 +324,6 @@
 
 .details-section {
   margin-bottom: 32px;
-  background: var(--background-secondary);
   border-radius: 12px;
   box-shadow: 0 2px 12px var(--shadow-color);
   overflow: hidden;
@@ -414,9 +407,7 @@
 }
 
 .metric-card {
-  background: var(--background-secondary);
-  border-radius: 12px;
-  padding: 24px;
+  badding: 24px;
   text-align: center;
   box-shadow: 0 2px 12px var(--shadow-color);
 }
@@ -437,7 +428,6 @@
 .ant-input-affix-wrapper {
   border-radius: 6px;
   border-color: var(--border-color);
-  background: var(--background-secondary);
   color: var(--text-primary);
 }
 
@@ -467,7 +457,6 @@
 .incident-details .ant-card {
   border-radius: 8px;
   box-shadow: 0 2px 8px var(--shadow-color);
-  background: var(--background-secondary);
 }
 
 .incident-details .ant-card p {

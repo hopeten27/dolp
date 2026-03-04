@@ -74,14 +74,12 @@
 
 .add-incident-modal .ant-modal-body {
   padding: 24px !important;
-  background: var(--background-primary);
 }
 
 .add-incident-modal .ant-modal-close-x {
   color: var(--text-primary);
   font-size: 16px;
   transition: color 0.3s ease;
-  background-color: var(--background-primary);
 }
 
 .add-incident-modal .ant-modal-close-x:hover {

@@ -121,7 +121,7 @@ const AnalyticsPage = () => {
           flexDirection: 'column',
           minHeight: '100vh',
           padding: '16px',
-          paddingTop: '98px',
+          paddingTop: '88px',
           marginLeft: collapsed ? '80px' : '280px',
           width: `calc(100vw - ${sidebarWidth}px)`
         }}

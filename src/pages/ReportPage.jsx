@@ -121,7 +121,7 @@ export default function ReportPage() {
         height: '100vh',
         overflow: 'auto',
         background: isDarkMode ? '#181c24' : '#f4f6fa',
-        paddingTop: '98px',
+        paddingTop: '88px',
         transition: 'margin-left 0.3s'
       }}>
         <Header />

@@ -33,6 +33,7 @@ import { useTheme } from "../../context/ThemeContext";
 import { useNotifications } from "../../context/NotificationContext";
 import { useIncidentDetailModal } from "../../context/IncidentDetailModalContext";
 import { useGuidance } from '../../context/GuidanceContext';
+import { useSidebar } from "../../context/SidebarContext";
 import PageBreadcrumb from './PageBreadcrumb';
 
 const { Text } = Typography;
@@ -42,6 +43,7 @@ const Header = () => {
   const { user, logout } = useContext(AuthContext);
   const navigate = useNavigate();
   const { isDarkMode, setIsDarkMode } = useTheme();
+  const { collapsed } = useSidebar();
   const {
     notifications,
     unreadCount,
@@ -278,10 +280,9 @@ const Header = () => {
 
   return (
     <div
-      className="header-container modern-header"
+      className={`header-container modern-header ${collapsed ? 'sidebar-collapsed' : ''}`}
       style={{
         backgroundColor: isDarkMode ? "#1a1a1a" : "#ffffff",
-        borderBottom: isDarkMode ? "1px solid #303030" : "1px solid #e0e0e0",
       }}
       data-theme={isDarkMode ? "dark" : "light"}
     >

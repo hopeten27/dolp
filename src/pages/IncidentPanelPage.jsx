@@ -33,9 +33,8 @@ const IncidentPanelPage = ({ onViewDetailsFromSidebar }) => {
           flexDirection: 'column',
           height: '100vh',
           overflow: 'auto',
-          padding: '16px',
-          paddingTop: '98px',
-          marginLeft: collapsed ? '80px' : '280px',
+          paddingTop: '88px',
+          marginLeft: collapsed ? '80px' : '260px',
           transition: 'margin-left 0.3s',
         }}
       >

@@ -1596,126 +1596,120 @@ const IncidentList = () => {
       <div
         className={`incident-list-container ${isDarkMode ? "dark-mode" : ""}`}
       >
-        <Card
+        <div
           className="incident-list-header-card"
-          bordered={true}
           style={{
-            marginBottom: 24,
-            borderRadius: 12,
-            boxShadow: "0 2px 8px rgba(0, 0, 0, 0.09)",
-            border: isDarkMode ? "1px solid #303030" : "1px solid #f0f0f0",
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            gap: "16px",
+            flexWrap: "wrap",
           }}
         >
-          <div className="incident-list-header">
-            <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
-              <AppstoreOutlined
-                style={{
-                  fontSize: "22px",
-                  color: isDarkMode ? "#8c8c8c" : "#8c8c8c",
-                }}
-              />
-              <Typography.Title
-                level={2}
-                style={{
-                  margin: 0,
-                  color: isDarkMode ? "#d9d9d9" : "#595959",
-                  fontWeight: 500,
-                  fontSize: "24px",
-                  letterSpacing: "-0.02em",
-                }}
-              >
-                Incident List
-              </Typography.Title>
-            </div>
-            <Space>
-              <Input
-                placeholder="Search incidents..."
-                prefix={<SearchOutlined />}
-                value={searchInput}
-                onChange={(e) => setSearchInput(e.target.value)}
-                style={{ minWidth: 200 }}
-                id="tour-case-search"
-              />
-              {user?.role !== 'HIGHER_MANAGER' && (
-                <>
-                  <Select
-                    value={orderBy}
-                    onChange={setOrderBy}
-                    style={{ width: 140 }}
-                    placeholder="Order by"
-                    id="tour-case-orderby"
-                  >
-                    <Option value="updated_at">orderbyUpdatedDate</Option>
-                    <Option value="created_at">orderbyCreatedDate</Option>
-                  </Select>
-                  <Button
-                    id="tour-case-orderdirection"
-                    icon={orderDirection === 'desc' ? <SortDescendingOutlined /> : <SortAscendingOutlined />}
-                    onClick={() => setOrderDirection(prev => prev === 'desc' ? 'asc' : 'desc')}
-                    style={{ borderRadius: 6 }}
-                    title={orderDirection === 'desc' ? 'Newest First' : 'Oldest First'}
-                  >
-                    {orderDirection === 'desc' ? 'Newest' : 'Oldest'}
-                  </Button>
-                </>
-              )}
+          <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
+            <AppstoreOutlined
+              style={{
+                fontSize: "22px",
+                color: isDarkMode ? "#8c8c8c" : "#8c8c8c",
+              }}
+            />
+            <Typography.Title
+              level={2}
+              style={{
+                margin: 0,
+                color: isDarkMode ? "#d9d9d9" : "#595959",
+                fontWeight: 500,
+                fontSize: "24px",
+                letterSpacing: "-0.02em",
+              }}
+            >
+              Incident List
+            </Typography.Title>
+          </div>
+          <Space>
+            <Input
+              placeholder="Search incidents..."
+              prefix={<SearchOutlined />}
+              value={searchInput}
+              onChange={(e) => setSearchInput(e.target.value)}
+              style={{ minWidth: 200 }}
+              id="tour-case-search"
+            />
+            {user?.role !== 'HIGHER_MANAGER' && (
+              <>
+                <Select
+                  value={orderBy}
+                  onChange={setOrderBy}
+                  style={{ width: 140 }}
+                  placeholder="Order by"
+                  id="tour-case-orderby"
+                >
+                  <Option value="updated_at">orderbyUpdatedDate</Option>
+                  <Option value="created_at">orderbyCreatedDate</Option>
+                </Select>
+                <Button
+                  id="tour-case-orderdirection"
+                  icon={orderDirection === 'desc' ? <SortDescendingOutlined /> : <SortAscendingOutlined />}
+                  onClick={() => setOrderDirection(prev => prev === 'desc' ? 'asc' : 'desc')}
+                  style={{ borderRadius: 6 }}
+                  title={orderDirection === 'desc' ? 'Newest First' : 'Oldest First'}
+                >
+                  {orderDirection === 'desc' ? 'Newest' : 'Oldest'}
+                </Button>
+              </>
+            )}
+            <Button
+              icon={<FilterOutlined />}
+              onClick={toggleFilters}
+              type={showFilters ? "primary" : "default"}
+              style={{
+                borderRadius: 6,
+                display: "flex",
+                alignItems: "center",
+                gap: 8,
+              }}
+              id="tour-case-filters-toggle"
+            >
+              Filters
+            </Button>
+            {['SUPER_USER', 'SOC_ADMIN', 'IR_ADMIN', 'HIGHER_MANAGER'].includes(user?.role) && (
               <Button
-                icon={<FilterOutlined />}
-                onClick={toggleFilters}
-                type={showFilters ? "primary" : "default"}
+                icon={<ExportOutlined />}
+                onClick={handleExport}
                 style={{
                   borderRadius: 6,
                   display: "flex",
                   alignItems: "center",
                   gap: 8,
                 }}
-                id="tour-case-filters-toggle"
+                id="tour-case-export"
               >
-                Filters
+                Export
               </Button>
-              {['SUPER_USER', 'SOC_ADMIN', 'IR_ADMIN', 'HIGHER_MANAGER'].includes(user?.role) && (
-                <Button
-                  icon={<ExportOutlined />}
-                  onClick={handleExport}
-                  style={{
-                    borderRadius: 6,
-                    display: "flex",
-                    alignItems: "center",
-                    gap: 8,
-                  }}
-                  id="tour-case-export"
-                >
-                  Export
-                </Button>
-              )}
-              {['SUPER_USER', 'SOC_ADMIN', 'IR_ADMIN', 'HIGHER_MANAGER'].includes(user?.role) && (
-                <Button
-                  icon={<FileWordOutlined />}
-                  onClick={handleGenerateReport}
-                  style={{
-                    borderRadius: 6,
-                    display: "flex",
-                    alignItems: "center",
-                    gap: 8,
-                  }}
-                  id="tour-case-generate-report"
-                >
-                  Generate Report
-                </Button>
-              )}
-            </Space>
-          </div>
-        </Card>
+            )}
+            {['SUPER_USER', 'SOC_ADMIN', 'IR_ADMIN', 'HIGHER_MANAGER'].includes(user?.role) && (
+              <Button
+                icon={<FileWordOutlined />}
+                onClick={handleGenerateReport}
+                style={{
+                  borderRadius: 6,
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 8,
+                }}
+                id="tour-case-generate-report"
+              >
+                Generate Report
+              </Button>
+            )}
+          </Space>
+        </div>
 
         {showFilters && (
-          <Card
+          <div
             className="incident-list-header-card"
-            bordered={true}
             style={{
-              marginBottom: 24,
-              borderRadius: 12,
-              boxShadow: "0 2px 8px rgba(0, 0, 0, 0.09)",
-              border: isDarkMode ? "1px solid #303030" : "1px solid #f0f0f0",
+              padding: "20px 24px",
             }}
             id="tour-case-filters"
           >
@@ -1904,17 +1898,13 @@ const IncidentList = () => {
                 Reset
               </Button>
             </div>
-          </Card>
+          </div>
         )}
 
-        <Card
+        <div
           className="incidents-table-card"
-          bordered={true}
-          bodyStyle={{ padding: 0 }}
           style={{
             borderRadius: 12,
-            boxShadow: "0 2px 8px rgba(0, 0, 0, 0.09)",
-            border: isDarkMode ? "1px solid #303030" : "1px solid #f0f0f0",
             overflow: "hidden",
           }}
           id="tour-case-table"
@@ -1937,7 +1927,7 @@ const IncidentList = () => {
             size="middle"
             scroll={{ x: 1300 }}
           />
-        </Card>
+        </div>
 
         <ViewIncidentModal
           visible={viewModalVisible}
