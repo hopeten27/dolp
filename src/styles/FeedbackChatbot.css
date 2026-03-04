@@ -1,0 +1,567 @@
+/* Default/light theme (brand-aligned) */
+:root,
+[data-theme="light"] {
+  --fcb-primary: #3498db; /* brand blue */
+  --fcb-primary-dark: #2c82c9;
+  --fcb-text: #1f2937;
+  --fcb-text-light: #6b7280;
+  --fcb-bg: #ffffff;
+  --fcb-bot-bg: #f3f4f6;
+  --fcb-user-bg: var(--fcb-primary);
+  --fcb-border: #e5e7eb;
+  --fcb-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1),
+    0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  --fcb-radius: 16px;
+}
+
+[data-theme="dark"] {
+  --fcb-primary: #5fb4e5; /* lighter blue for dark bg */
+  --fcb-primary-dark: #3498db;
+  --fcb-text: #f9fafb;
+  --fcb-text-light: #d1d5db;
+  --fcb-bg: #1f2937; /* matches existing dark sections */
+  --fcb-bot-bg: #374151;
+  --fcb-user-bg: var(--fcb-primary);
+  --fcb-border: #4b5563;
+  --fcb-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5),
+    0 10px 10px -5px rgba(0, 0, 0, 0.2);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --fcb-primary: #5fb4e5;
+    --fcb-primary-dark: #3498db;
+    --fcb-text: #f9fafb;
+    --fcb-text-light: #d1d5db;
+    --fcb-bg: #1f2937;
+    --fcb-bot-bg: #374151;
+    --fcb-user-bg: var(--fcb-primary);
+    --fcb-border: #4b5563;
+    --fcb-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5),
+      0 10px 10px -5px rgba(0, 0, 0, 0.2);
+  }
+}
+
+.fcb-toggle {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  background: linear-gradient(
+    135deg,
+    var(--fcb-primary),
+    var(--fcb-primary-dark)
+  );
+  color: white;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: var(--fcb-shadow);
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  font-weight: 600;
+  overflow: hidden; /* contain shimmer */
+}
+
+.fcb-toggle:hover {
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 0 20px 30px -10px rgba(52, 152, 219, 0.4);
+}
+
+.fcb-toggle-icon {
+  font-size: 24px;
+  position: relative;
+  z-index: 1;
+  /* gentle breathing to draw attention */
+  animation: fcb-breathe 2.8s ease-in-out infinite;
+}
+.fcb-toggle-icon::after {
+  /* subtle ping ring around the icon */
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 9999px;
+  border: 2px solid rgba(255,255,255,0.5);
+  opacity: 0;
+  transform: scale(0.4);
+  animation: fcb-ping 2.8s ease-out infinite;
+}
+.fcb-toggle::after {
+  /* shimmering sweep across the button */
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -50%;
+  width: 40%;
+  background: linear-gradient(120deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.22) 50%, rgba(255,255,255,0) 100%);
+  transform: skewX(-20deg);
+  animation: fcb-shimmer 2.8s ease-in-out infinite;
+  pointer-events: none;
+}
+.fcb-toggle-badge {
+  font-size: 14px;
+}
+
+.fcb-container {
+  position: fixed;
+  bottom: 90px;
+  right: 24px;
+  z-index: 1000;
+}
+
+.fcb-window {
+  width: 380px;
+  max-width: calc(100vw - 48px);
+  background: var(--fcb-bg);
+  border-radius: var(--fcb-radius);
+  box-shadow: var(--fcb-shadow);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  /* Prevent overflow to the top of the viewport */
+  max-height: min(85vh, calc(100vh - 120px));
+}
+
+.fcb-anim-in {
+  animation: fcb-in 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-origin: bottom right;
+}
+
+@keyframes fcb-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Attention animations */
+@keyframes fcb-breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+@keyframes fcb-ping {
+  0% { opacity: 0.5; transform: scale(0.5); }
+  70% { opacity: 0; transform: scale(1.6); }
+  100% { opacity: 0; transform: scale(1.6); }
+}
+@keyframes fcb-shimmer {
+  0% { transform: translateX(-120%) skewX(-20deg); }
+  100% { transform: translateX(280%) skewX(-20deg); }
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .fcb-toggle-icon,
+  .fcb-toggle-icon::after,
+  .fcb-toggle::after {
+    animation: none !important;
+  }
+}
+
+.fcb-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--fcb-border);
+  flex-shrink: 0;
+}
+
+.fcb-header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.fcb-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--fcb-bot-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.fcb-title-wrap {
+  display: flex;
+  flex-direction: column;
+}
+.fcb-title {
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--fcb-text);
+}
+.fcb-sub {
+  font-size: 13px;
+  color: var(--fcb-text-light);
+}
+
+.fcb-close {
+  background: transparent;
+  border: none;
+  color: var(--fcb-text-light);
+  font-size: 24px;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 8px;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, color 0.2s;
+}
+
+.fcb-close:hover {
+  background: var(--fcb-bot-bg);
+  color: var(--fcb-text);
+}
+
+.fcb-body {
+  padding: 16px;
+  /* Make the messages area flex so header/input can pin, preventing top overflow */
+  flex: 1 1 auto;
+  min-height: 260px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.fcb-message {
+  display: flex;
+  gap: 12px;
+  max-width: 85%;
+  animation: fcb-msg-in 0.3s ease-out;
+}
+
+@keyframes fcb-msg-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fcb-bot {
+  align-self: flex-start;
+}
+.fcb-user {
+  align-self: flex-end;
+  flex-direction: row-reverse;
+}
+
+.fcb-bubble {
+  padding: 12px 16px;
+  border-radius: var(--fcb-radius);
+  line-height: 1.5;
+  font-size: 14px;
+}
+
+.fcb-bot .fcb-bubble {
+  background: var(--fcb-bot-bg);
+  color: var(--fcb-text);
+  border-top-left-radius: 4px;
+}
+
+.fcb-user .fcb-bubble {
+  background: var(--fcb-user-bg);
+  color: white;
+  border-top-right-radius: 4px;
+}
+
+.fcb-input-area {
+  padding: 16px;
+  border-top: 1px solid var(--fcb-border);
+  background: var(--fcb-bg);
+  flex-shrink: 0;
+}
+
+.fcb-input-wrapper {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.fcb-input,
+.fcb-textarea {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid var(--fcb-border);
+  border-radius: 12px;
+  font-size: 14px;
+  background: var(--fcb-bg);
+  color: var(--fcb-text);
+  transition: all 0.2s;
+  flex-grow: 1;
+}
+
+.fcb-input:focus,
+.fcb-textarea:focus {
+  outline: none;
+  border-color: var(--fcb-primary);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+}
+
+.fcb-textarea {
+  resize: none;
+}
+
+.fcb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: none;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.fcb-primary-btn {
+  background: var(--fcb-primary);
+  color: white;
+}
+
+.fcb-primary-btn:hover:not(:disabled) {
+  background: var(--fcb-primary-dark);
+  transform: translateY(-1px);
+}
+
+.fcb-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.fcb-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid transparent;
+  border-top: 2px solid currentColor;
+  border-radius: 50%;
+  animation: fcb-spin 1s linear infinite;
+}
+
+@keyframes fcb-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.fcb-category-options,
+.fcb-rating-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.fcb-option-btn {
+  background: var(--fcb-bot-bg);
+  color: var(--fcb-text);
+  border: 1px solid var(--fcb-border);
+}
+.fcb-option-btn:hover {
+  background: var(--fcb-primary);
+  color: white;
+  border-color: var(--fcb-primary);
+}
+
+.fcb-stars {
+  display: flex;
+  gap: 4px;
+}
+.fcb-star {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  transition: all 0.2s;
+}
+.fcb-star:hover {
+  transform: scale(1.2);
+}
+.fcb-star-icon {
+  font-size: 28px;
+  color: var(--fcb-border);
+  transition: color 0.2s;
+}
+.fcb-star.active .fcb-star-icon,
+.fcb-star:hover .fcb-star-icon {
+  color: #fbbf24;
+}
+
+.fcb-contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.fcb-file-input-label {
+  font-size: 12px;
+  color: var(--fcb-text-light);
+  margin-bottom: -8px;
+}
+
+/* New: typing indicator */
+.fcb-typing {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.fcb-typing i {
+  width: 6px;
+  height: 6px;
+  background: var(--fcb-text-light);
+  border-radius: 50%;
+  display: inline-block;
+  animation: fcb-bounce 1.2s infinite ease-in-out;
+}
+.fcb-typing i:nth-child(2) { animation-delay: 0.15s; }
+.fcb-typing i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes fcb-bounce {
+  0%, 80%, 100% { transform: translateY(0); opacity: .7; }
+  40% { transform: translateY(-4px); opacity: 1; }
+}
+
+/* New: timestamp */
+.fcb-time {
+  font-size: 10px;
+  color: var(--fcb-text-light);
+  margin-top: 6px;
+}
+
+/* New: char counter */
+.fcb-charcount {
+  align-self: center;
+  color: var(--fcb-text-light);
+  font-size: 12px;
+}
+
+/* New: dropzone & preview */
+.fcb-dropzone {
+  border: 1.5px dashed var(--fcb-border);
+  padding: 14px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: border-color .2s, background .2s;
+}
+.fcb-dropzone:hover { border-color: var(--fcb-primary); background: rgba(99,102,241,0.05); }
+.fcb-file-preview {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.fcb-file-thumb img {
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--fcb-border);
+}
+.fcb-file-meta { display: flex; gap: 8px; align-items: center; }
+.fcb-file-name { font-size: 12px; color: var(--fcb-text); }
+
+/* In-chat image preview: larger, nicer hover */
+.fcb-inchat .fcb-file-thumb img {
+  width: 220px;
+  height: auto;
+  max-width: 100%;
+  border-radius: 12px;
+  transition: transform .25s ease;
+}
+.fcb-inchat .fcb-file-thumb:hover img { transform: scale(1.02); }
+.fcb-inchat .fcb-file-thumb { border-radius: 12px; overflow: hidden; border: 1px solid var(--fcb-border); box-shadow: var(--fcb-shadow); }
+
+/* In-review attachment: medium thumbnail */
+.fcb-inreview .fcb-file-thumb img {
+  width: 96px;
+  height: 96px;
+  object-fit: cover;
+}
+
+/* Large preview container for input/review */
+.fcb-image-large-wrap {
+  border: 1px solid var(--fcb-border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--fcb-bot-bg);
+  position: relative;
+  box-shadow: var(--fcb-shadow);
+}
+.fcb-image-large { 
+  display: block; 
+  width: 100%; 
+  height: auto; 
+  max-height: 260px; 
+  object-fit: contain; 
+  background: var(--fcb-bg);
+  transition: transform .25s ease;
+}
+.fcb-image-large:hover { transform: scale(1.01); }
+.fcb-image-large-wrap.review .fcb-image-large { max-height: 200px; }
+.fcb-image-remove {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 28px;
+  height: 28px;
+  border-radius: 9999px;
+  background: rgba(0,0,0,0.5);
+  color: #fff;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform .2s ease, opacity .2s ease;
+}
+.fcb-image-remove:hover { transform: scale(1.05); }
+.fcb-image-caption { margin-top: 6px; font-size: 12px; color: var(--fcb-text-light); display: flex; gap: 8px; align-items: center; }
+
+/* New: review card */
+.fcb-review { display: flex; flex-direction: column; gap: 12px; }
+.fcb-review-card {
+  border: 1px solid var(--fcb-border);
+  border-radius: 12px;
+  padding: 12px;
+  background: var(--fcb-bot-bg);
+}
+.fcb-review-row { display: flex; justify-content: space-between; gap: 8px; margin: 6px 0; }
+.fcb-review-row span { color: var(--fcb-text-light); font-size: 13px; }
+.fcb-review-msg {
+  white-space: pre-wrap;
+  max-height: 180px;
+  overflow: auto;
+  padding: 10px;
+  border-radius: 8px;
+  background: var(--fcb-bg);
+  color: var(--fcb-text);
+  border: 1px solid var(--fcb-border);
+}
+.fcb-review-actions { display: flex; gap: 8px; justify-content: flex-end; }
+
+/* Scroll wrapper for overflowing review content */
+.fcb-review-scroll {
+  max-height: 45vh;
+  overflow-y: auto;
+  padding-right: 4px;
+}

@@ -1,0 +1,498 @@
+.incident-detail-modal .ant-modal-body {
+    max-height: 70vh;
+    overflow-y: auto;
+    padding: 24px !important;
+  }
+  
+  /* Add smooth transitions for all elements when switching between modes */
+  .incident-detail-modal *,
+  .report-modal * {
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+  
+  /* Dark mode styles for the incident detail modal */
+  /* Modal backdrop styling for dark mode */
+  .ant-modal-root .ant-modal-mask {
+    transition: background-color 0.3s ease;
+  }
+  
+  body[data-theme='dark'] .ant-modal-mask,
+  [data-theme='dark'] .ant-modal-mask {
+    background-color: rgba(0, 0, 0, 0.65) !important;
+  }
+  
+  /* Modal wrapper styling for dark mode */
+  body[data-theme='dark'] .ant-modal-wrap,
+  [data-theme='dark'] .ant-modal-wrap,
+  .dark-mode-wrapper {
+    background-color: transparent;
+  }
+  
+  /* Ensure dark mode is applied to the entire modal */
+  .dark-mode-wrapper .ant-modal {
+    filter: none !important;
+  }
+  
+  .dark-mode-wrapper .ant-modal-content,
+  .dark-mode-wrapper .ant-modal-header,
+  .dark-mode-wrapper .ant-modal-body,
+  .dark-mode-wrapper .ant-modal-footer {
+    background-color: var(--dark-bg-color, #1f1f1f) !important;
+    color: var(--dark-text-color, rgba(255, 255, 255, 0.85)) !important;
+  }
+  
+  /* Add subtle shadow to modal in dark mode for better depth perception */
+  .dark-mode-wrapper .ant-modal-content {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5) !important;
+  }
+  
+  .dark-mode-wrapper .ant-modal-header {
+    border-bottom: 1px solid var(--dark-border-color, #303030) !important;
+  }
+  
+  .dark-mode-wrapper .ant-modal-title,
+  .dark-mode-wrapper .ant-modal-close {
+    color: var(--dark-text-color, rgba(255, 255, 255, 0.85)) !important;
+  }
+  
+  .incident-detail-modal.dark-mode .ant-modal-content {
+    background-color: var(--dark-bg-color, #1f1f1f);
+    color: var(--dark-text-color, rgba(255, 255, 255, 0.85));
+  }
+  
+  .incident-detail-modal.dark-mode .ant-modal-header {
+    background-color: var(--dark-bg-color, #1f1f1f);
+    border-bottom: 1px solid var(--dark-border-color, #303030);
+  }
+  
+  .incident-detail-modal.dark-mode .ant-modal-title {
+    color: var(--dark-text-color, rgba(255, 255, 255, 0.85));
+  }
+  
+  .incident-detail-modal.dark-mode .ant-modal-close {
+    color: var(--dark-text-color, rgba(255, 255, 255, 0.45));
+  }
+  
+  .incident-detail-modal.dark-mode .ant-modal-footer {
+    border-top: 1px solid var(--dark-border-color, #303030);
+    background-color: var(--dark-bg-color, #1f1f1f);
+  }
+  
+  .report-description .ant-descriptions-item-label {
+    font-weight: 500;
+    width: 180px;
+  }
+  
+  /* Dark mode styles for descriptions */
+  .incident-detail-modal.dark-mode .ant-descriptions-bordered .ant-descriptions-item-label,
+  .incident-detail-modal.dark-mode .ant-descriptions-bordered .ant-descriptions-item-content,
+  .dark-mode-wrapper .ant-descriptions-bordered .ant-descriptions-item-label,
+  .dark-mode-wrapper .ant-descriptions-bordered .ant-descriptions-item-content {
+    background-color: var(--dark-component-bg, #141414);
+    border-color: var(--dark-border-color, #303030);
+    color: #ffffff !important;
+  }
+  
+  .incident-detail-modal.dark-mode .ant-descriptions-bordered,
+  .dark-mode-wrapper .ant-descriptions-bordered {
+    border-color: var(--dark-border-color, #303030);
+  }
+  
+  /* Ensure all description labels are white in dark mode */
+  .incident-detail-modal.dark-mode .ant-descriptions-item-label,
+  .dark-mode-wrapper .ant-descriptions-item-label {
+    color: #ffffff !important;
+    font-weight: 500;
+  }
+  
+  .incident-detail-modal.dark-mode .ant-typography,
+  .dark-mode-wrapper .ant-typography {
+    color: var(--dark-text-color, rgba(255, 255, 255, 0.85));
+  }
+  
+  .incident-detail-modal.dark-mode .ant-typography.ant-typography-secondary,
+  .dark-mode-wrapper .ant-typography.ant-typography-secondary {
+    color: var(--dark-secondary-color, rgba(255, 255, 255, 0.45));
+  }
+  
+  .incident-detail-container {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  
+  .action-buttons {
+    display: flex;
+    gap: 8px;
+    margin: 16px 0;
+  }
+  
+  .mb-3 {
+    margin-bottom: 16px;
+  }
+  
+  /* Add smooth scrolling for better UX */
+  .incident-detail-modal {
+    overflow-y: auto;
+  }
+  
+  /* Custom scrollbar */
+  .incident-detail-modal::-webkit-scrollbar {
+    width: 6px;
+  }
+  
+  .incident-detail-modal::-webkit-scrollbar-track {
+    background: #f1f1f1;
+  }
+  
+  .incident-detail-modal::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 3px;
+  }
+  
+  .incident-detail-modal::-webkit-scrollbar-thumb:hover {
+    background: #555;
+  }
+  
+  /* Dark mode scrollbar */
+  .incident-detail-modal.dark-mode::-webkit-scrollbar-track {
+    background: #121212;
+  }
+  
+  .incident-detail-modal.dark-mode::-webkit-scrollbar-thumb {
+    background: #444;
+  }
+  
+  .incident-detail-modal.dark-mode::-webkit-scrollbar-thumb:hover {
+    background: #666;
+  }
+
+  .report-preview h2 {
+    font-size: 24px;
+    margin-bottom: 20px;
+  }
+  .report-preview h3 {
+    font-size: 18px;
+    margin-top: 15px;
+  }
+  .report-preview p {
+    margin: 10px 0;
+    line-height: 1.5;
+  }
+  
+  /* Dark mode styles for cards */
+  .incident-detail-modal.dark-mode .ant-card,
+  .dark-mode-wrapper .ant-card {
+    background-color: var(--dark-component-bg, #141414);
+    border-color: var(--dark-border-color, #303030);
+    color: var(--dark-text-color, rgba(255, 255, 255, 0.85));
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  }
+  
+  .incident-detail-modal.dark-mode .ant-card-head,
+  .dark-mode-wrapper .ant-card-head {
+    border-bottom: 1px solid var(--dark-border-color, #303030);
+    color: #ffffff !important;
+  }
+  
+  /* Make card titles white in dark mode */
+  .incident-detail-modal.dark-mode .ant-card-head-title,
+  .dark-mode-wrapper .ant-card-head-title {
+    color: #ffffff !important;
+    font-weight: 500;
+  }
+  
+  .incident-detail-modal.dark-mode .ant-card-bordered {
+    border-color: var(--dark-border-color, #303030);
+  }
+  
+  /* Dark mode styles for tabs */
+  .incident-detail-modal.dark-mode .ant-tabs-tab {
+    color: var(--dark-secondary-color, rgba(255, 255, 255, 0.45));
+  }
+  
+  .incident-detail-modal.dark-mode .ant-tabs-tab.ant-tabs-tab-active .ant-tabs-tab-btn {
+    color: var(--primary-color, #1890ff);
+  }
+  
+  .incident-detail-modal.dark-mode .ant-tabs-ink-bar {
+    background-color: var(--primary-color, #1890ff);
+  }
+  
+  .incident-detail-modal.dark-mode .ant-tabs-nav::before {
+    border-bottom: 1px solid var(--dark-border-color, #303030);
+  }
+  
+  /* Dark mode styles for tables */
+  .incident-detail-modal.dark-mode .ant-table,
+  .dark-mode-wrapper .ant-table {
+    background-color: var(--dark-component-bg, #141414);
+    color: var(--dark-text-color, rgba(255, 255, 255, 0.85));
+  }
+  
+  .incident-detail-modal.dark-mode .ant-table-thead > tr > th,
+  .dark-mode-wrapper .ant-table-thead > tr > th {
+    background-color: var(--dark-header-color, #1d1d1d);
+    color: #ffffff !important;
+    font-weight: 500;
+    border-bottom: 1px solid var(--dark-border-color, #303030);
+  }
+  
+  /* Make table column headers white in dark mode */
+  .incident-detail-modal.dark-mode .ant-table-column-title,
+  .dark-mode-wrapper .ant-table-column-title {
+    color: #ffffff !important;
+  }
+  
+  .incident-detail-modal.dark-mode .ant-table-tbody > tr > td {
+    border-bottom: 1px solid var(--dark-border-color, #303030);
+  }
+  
+  .incident-detail-modal.dark-mode .ant-table-tbody > tr:hover > td {
+    background-color: var(--dark-hover-color, #1f1f1f);
+  }
+  
+  /* Dark mode styles for the report modal */
+  body[data-theme='dark'] .report-modal .ant-modal-content,
+  [data-theme='dark'] .report-modal .ant-modal-content,
+  .report-modal.dark-mode .ant-modal-content {
+    background-color: var(--dark-bg-color, #1f1f1f);
+    color: var(--dark-text-color, rgba(255, 255, 255, 0.85));
+  }
+  
+  .report-modal.dark-mode .ant-modal-header {
+    background-color: var(--dark-bg-color, #1f1f1f);
+    border-bottom: 1px solid var(--dark-border-color, #303030);
+  }
+  
+  .report-modal.dark-mode .ant-modal-title {
+    color: var(--dark-text-color, rgba(255, 255, 255, 0.85));
+  }
+  
+  .report-modal.dark-mode .ant-modal-close {
+    color: var(--dark-text-color, rgba(255, 255, 255, 0.45));
+  }
+  
+  .report-modal.dark-mode .ant-modal-footer {
+    border-top: 1px solid var(--dark-border-color, #303030);
+    background-color: var(--dark-bg-color, #1f1f1f);
+  }
+  
+  /* Dark mode styles for buttons */
+  .incident-detail-modal.dark-mode .ant-btn,
+  .dark-mode-wrapper .ant-btn {
+    border-color: var(--dark-border-color, #434343);
+    background-color: #1f1f1f;
+    color: #ffffff;
+    font-weight: 500;
+  }
+  
+  .incident-detail-modal.dark-mode .ant-btn-primary,
+  .dark-mode-wrapper .ant-btn-primary {
+    background: linear-gradient(135deg, #1890ff, #0050b3);
+    border-color: var(--primary-color, #1890ff);
+    color: #ffffff;
+    font-weight: 600;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 2px 8px rgba(24, 144, 255, 0.35);
+  }
+  
+  .incident-detail-modal.dark-mode .ant-btn-primary:hover,
+  .dark-mode-wrapper .ant-btn-primary:hover {
+    background: linear-gradient(135deg, #40a9ff, #096dd9);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(24, 144, 255, 0.5);
+  }
+  
+  .incident-detail-modal.dark-mode .ant-btn-link,
+  .dark-mode-wrapper .ant-btn-link {
+    color: #40a9ff;
+    border-color: transparent;
+    background-color: transparent;
+    font-weight: 500;
+    text-shadow: none;
+  }
+  
+  .incident-detail-modal.dark-mode .ant-btn-link:hover,
+  .dark-mode-wrapper .ant-btn-link:hover {
+    color: #69c0ff;
+    text-decoration: underline;
+    background-color: transparent;
+  }
+  
+  /* Style for the theme toggle button */
+  .incident-detail-modal.dark-mode .ant-btn[key="theme-toggle"],
+  .dark-mode-wrapper .ant-btn[key="theme-toggle"] {
+    background-color: #2a2a2a;
+    border-color: #505050;
+    color: #ffffff;
+  }
+  
+  /* Ensure default button hover states have good contrast */
+  .incident-detail-modal.dark-mode .ant-btn:hover,
+  .dark-mode-wrapper .ant-btn:hover {
+    background-color: #2a2a2a;
+    border-color: #1890ff;
+    color: #ffffff;
+  }
+
+  /* Dark mode styles for IncidentDetailModal */
+  [data-theme='dark'] .incident-detail-modal .ant-modal-content,
+  [data-theme='dark'] .incident-detail-modal .ant-modal-header {
+    background-color: var(--component-bg);
+    color: var(--text-color);
+    border-color: var(--border-color);
+  }
+
+  [data-theme='dark'] .incident-detail-modal .ant-modal-title,
+  [data-theme='dark'] .incident-detail-modal .ant-modal-close {
+    color: var(--text-color);
+  }
+
+  [data-theme='dark'] .incident-detail-modal .ant-card {
+    background-color: var(--component-bg);
+    border-color: var(--border-color);
+  }
+
+  [data-theme='dark'] .incident-detail-modal .ant-card-head {
+    background-color: #252525;
+    border-color: var(--border-color);
+    color: var(--text-color);
+  }
+
+  [data-theme='dark'] .incident-detail-modal .ant-descriptions,
+  [data-theme='dark'] .incident-detail-modal .ant-descriptions-item-label,
+  [data-theme='dark'] .incident-detail-modal .ant-descriptions-item-content {
+    color: var(--text-color);
+    border-color: var(--border-color);
+  }
+
+  [data-theme='dark'] .incident-detail-modal .ant-descriptions-bordered .ant-descriptions-item-label,
+  [data-theme='dark'] .incident-detail-modal .ant-descriptions-bordered .ant-descriptions-item-content {
+    background-color: var(--component-bg);
+    border-color: var(--border-color);
+  }
+
+  [data-theme='dark'] .incident-detail-modal .ant-tabs-tab {
+    color: rgba(255, 255, 255, 0.65);
+  }
+
+  [data-theme='dark'] .incident-detail-modal .ant-tabs-tab.ant-tabs-tab-active .ant-tabs-tab-btn {
+    color: var(--primary-color);
+  }
+
+  [data-theme='dark'] .incident-detail-modal .ant-tabs-ink-bar {
+    background: var(--primary-color);
+  }
+
+  [data-theme='dark'] .incident-detail-modal .ant-table {
+    background-color: var(--component-bg);
+    color: var(--text-color);
+  }
+
+  [data-theme='dark'] .incident-detail-modal .ant-table-thead > tr > th {
+    background-color: #252525;
+    color: var(--text-color);
+    border-color: var(--border-color);
+  }
+
+  [data-theme='dark'] .incident-detail-modal .ant-table-tbody > tr > td {
+    border-color: var(--border-color);
+  }
+
+  [data-theme='dark'] .incident-detail-modal::-webkit-scrollbar-track {
+    background: #1a1a1a;
+  }
+
+  [data-theme='dark'] .incident-detail-modal::-webkit-scrollbar-thumb {
+    background: #444;
+  }
+
+  [data-theme='dark'] .incident-detail-modal::-webkit-scrollbar-thumb:hover {
+    background: #666;
+  }
+
+  /* Dark mode for report preview */
+  [data-theme='dark'] .report-preview {
+    color: var(--text-color);
+  }
+  
+  [data-theme='dark'] .report-content div[style*="background-color: #fff"] {
+    background-color: #1f1f1f !important;
+    border-color: #303030 !important;
+    color: var(--text-color) !important;
+  }
+
+  .remark-comments {
+    margin-top: 12px;
+  }
+  
+  .remark-comment {
+    border-radius: 4px;
+    margin-bottom: 8px;
+  }
+  
+  .dark-mode .remark-comment {
+    background-color: #1f1f1f;
+  }
+
+  /* Comment input styles */
+  .remark-comments .ant-input-textarea .ant-input {
+    background-color: #f9f9f9;
+    border: 1px solid #e8e8e8;
+    border-radius: 4px;
+    transition: all 0.3s;
+    max-width: 85%; /* Make text area smaller */
+  }
+
+  .remark-comments .ant-input-textarea .ant-input:hover,
+  .remark-comments .ant-input-textarea .ant-input:focus {
+    background-color: #ffffff;
+    border-color: #d9d9d9;
+    box-shadow: none;
+  }
+
+  /* Dark mode comment input styles */
+  .dark-mode .remark-comments .ant-input-textarea .ant-input {
+    background-color: #1f1f1f;
+    border-color: #333;
+    color: #ffffff;
+  }
+
+  .dark-mode .remark-comments .ant-input-textarea .ant-input:hover,
+  .dark-mode .remark-comments .ant-input-textarea .ant-input:focus {
+    background-color: #141414;
+    border-color: #434343;
+    box-shadow: none;
+  }
+
+  /* Style for the comment input container */
+  .remark-comments div[style*="display: flex"] {
+    max-width: 90%;
+    margin: 0 auto;
+  }
+
+  /* Ensure transparent background for inputs */
+  .ant-input {
+    background-color: #ffffff00;
+  }
+
+  /* Make comment text and 'No comments yet' message more visible in dark mode */
+  .dark-mode .remark-comments .ant-empty-description,
+  .dark-mode .remark-comment div,
+  .dark-mode .remark-comments .ant-comment-content-author-name,
+  .dark-mode .remark-comments .ant-typography {
+    color: #ffffff !important;
+  }
+
+  /* Make the Comments header and icon more visible in dark mode */
+  .dark-mode .ant-divider-inner-text .anticon-comment,
+  .dark-mode .ant-divider-inner-text span {
+    color: #ffffff !important;
+  }
+
+  .dark-mode .remark-comments .ant-empty-image {
+    filter: brightness(1.5);
+  }
+
+/* All tab styling now centralized in ReportModalStyles.css */

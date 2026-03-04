@@ -1,0 +1,855 @@
+/* 
+ * Shared styles for Initial and Final Report Modals
+ * Contains rich text content styling, modal layouts, and dark mode theming
+ */
+
+/* === Clean Markdown-like Rich Text Content Styling === */
+.rich-text-content {
+  line-height: 1.6;
+  color: inherit;
+}
+
+.rich-text-content p {
+  margin: 0.8em 0;
+  line-height: 1.6;
+}
+
+.rich-text-content h1, .rich-text-content h2, .rich-text-content h3 {
+  margin: 1.2em 0 0.6em 0;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.rich-text-content h1 {
+  font-size: 1.8em;
+  border-bottom: 2px solid #e8e8e8;
+  padding-bottom: 0.3em;
+}
+
+.rich-text-content h2 {
+  font-size: 1.5em;
+  border-bottom: 1px solid #e8e8e8;
+  padding-bottom: 0.2em;
+}
+
+.rich-text-content h3 {
+  font-size: 1.3em;
+}
+
+.rich-text-content ul, .rich-text-content ol {
+  margin: 0.8em 0;
+  padding-left: 2em;
+}
+
+.rich-text-content li {
+  margin: 0.3em 0;
+}
+
+.rich-text-content blockquote {
+  border-left: 4px solid #e8e8e8;
+  padding: 0.5em 1em;
+  margin: 1em 0;
+  background-color: rgba(0, 0, 0, 0.02);
+  color: #666;
+  font-style: italic;
+}
+
+.rich-text-content pre {
+  background-color: #f8f8f8;
+  border: 1px solid #e8e8e8;
+  border-radius: 4px;
+  padding: 1em;
+  margin: 1em 0;
+  overflow-x: auto;
+  font-family: 'Monaco', 'Consolas', monospace;
+  font-size: 0.9em;
+  line-height: 1.4;
+}
+
+.rich-text-content code {
+  background-color: #f1f1f1;
+  padding: 0.2em 0.4em;
+  border-radius: 3px;
+  font-family: 'Monaco', 'Consolas', monospace;
+  font-size: 0.9em;
+}
+
+.rich-text-content pre code {
+  background: none;
+  padding: 0;
+  border-radius: 0;
+}
+
+/* === Dark Mode Rich Text Content === */
+[data-theme='dark'] .rich-text-content {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+[data-theme='dark'] .rich-text-content h1 {
+  border-bottom-color: #404040;
+}
+
+[data-theme='dark'] .rich-text-content h2 {
+  border-bottom-color: #404040;
+}
+
+[data-theme='dark'] .rich-text-content blockquote {
+  border-left-color: #404040;
+  background-color: rgba(255, 255, 255, 0.03);
+  color: rgba(255, 255, 255, 0.65);
+}
+
+[data-theme='dark'] .rich-text-content pre {
+  background-color: #1a1a1a;
+  border-color: #404040;
+  color: #e8e8e8;
+}
+
+[data-theme='dark'] .rich-text-content code {
+  background-color: #2a2a2a;
+  color: #e8e8e8;
+}
+
+/* === Clean Modern Report Modal Layout - Full Width Content === */
+.report-container {
+  display: flex;
+  gap: 32px; /* Increased gap between sidebar and content */
+  height: 100%;
+  max-width: 100%;
+  padding: 12px 12px 8px 12px; /* Add top padding and minimal horizontal padding */
+}
+
+.steps-sidebar {
+  min-width: 240px;
+  max-width: 250px; /* Reduced sidebar width */
+  max-height: calc(75vh - 140px); /* Ensure sidebar fits within container */
+  transition: all 0.3s ease;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.content-area {
+  flex: 1;
+  min-width: 0; /* Prevents flex overflow */
+  display: flex;
+  flex-direction: column;
+  padding-right: 8px; /* Minimal right padding for clean edge */
+  padding-top: 8px; /* Add space at top of content area */
+  padding-left: 12px; /* Add left padding for better separation from sidebar */
+}
+
+/* === Section Header Spacing === */
+.content-area > div:first-child {
+  margin-bottom: 20px; /* Space between section header and content */
+}
+
+/* Section title styling */
+.content-area h2,
+.content-area h3,
+.content-area .ant-typography-title {
+  margin-top: 0 !important;
+  margin-bottom: 16px !important;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+[data-theme='dark'] .content-area h2,
+[data-theme='dark'] .content-area h3,
+[data-theme='dark'] .content-area .ant-typography-title {
+  border-bottom-color: #303030;
+}
+
+/* === Section Name Header Spacing === */
+.content-area span[style*="font-size: 18px"],
+.content-area span[style*="font-weight: 600"] {
+  display: block;
+  margin-bottom: 16px !important;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+[data-theme='dark'] .content-area span[style*="font-size: 18px"],
+[data-theme='dark'] .content-area span[style*="font-weight: 600"] {
+  border-bottom-color: #303030;
+}
+
+.template-panel {
+  transition: all 0.3s ease;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.editor-container {
+  border-radius: 8px;
+  border: 1px solid #e8e8e8;
+  overflow: hidden;
+  margin-bottom: 24px;
+  min-height: 500px; /* Increased height to match steps sidebar */
+  margin-right: 4px; /* Minimal right margin for full width */
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+[data-theme='dark'] .editor-container {
+  border-color: #404040;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+}
+
+.preview-container {
+  border-radius: 8px;
+  border: 1px solid #e8e8e8;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+  margin-top: 24px;
+  margin-right: 4px; /* Minimal right margin for full width */
+  min-height: 400px; /* Increased height to match editor */
+}
+
+[data-theme='dark'] .preview-container {
+  border-color: #404040;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* === Base Styles for Stepper === */
+.steps-sidebar .step-item {
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.steps-sidebar .step-item .step-title {
+  transition: color 0.2s ease;
+}
+
+.steps-sidebar .step-item .step-number {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.steps-sidebar .step-item .step-number .anticon {
+  font-size: 14px;
+}
+
+/* === Last Step Item Spacing === */
+.steps-sidebar .step-item:last-child {
+  margin-bottom: 16px; /* Extra bottom margin for last item */
+}
+
+/* === Light Mode Stepper Styles === */
+.steps-sidebar .step-item .step-title { color: rgba(0, 0, 0, 0.85); }
+.steps-sidebar .step-item .step-number { background-color: #f0f0f0; color: rgba(0, 0, 0, 0.85); }
+.steps-sidebar .step-item:hover { background-color: #e6f7ff; }
+.steps-sidebar .step-item:not(.active) .step-number.completed { background-color: #e6f7ff; color: #1890ff; }
+.steps-sidebar .step-item.active { background-color: #1890ff; }
+.steps-sidebar .step-item.active .step-title { color: white; }
+.steps-sidebar .step-item.active .step-number { background-color: white; color: #1890ff; }
+
+/* === Dark Mode Stepper Styles === */
+[data-theme='dark'] .steps-sidebar .step-item .step-title { color: rgba(255, 255, 255, 0.85); }
+[data-theme='dark'] .steps-sidebar .step-item .step-number { background-color: #2a2a2a; color: rgba(255, 255, 255, 0.85); }
+[data-theme='dark'] .steps-sidebar .step-item:hover { background-color: rgba(24, 144, 255, 0.15); }
+[data-theme='dark'] .steps-sidebar .step-item:not(.active) .step-number.completed { background-color: rgba(24, 144, 255, 0.15); color: #177ddc; }
+[data-theme='dark'] .steps-sidebar .step-item.active { background-color: #177ddc; }
+[data-theme='dark'] .steps-sidebar .step-item.active .step-title { color: white; }
+[data-theme='dark'] .steps-sidebar .step-item.active .step-number { background-color: white; color: #177ddc; }
+
+/* === Scrollable Steps List === */
+.steps-sidebar .steps-list {
+  max-height: calc(75vh - 180px); /* Adjusted to fit within tab container */
+  overflow-y: auto;
+  padding-right: 5px; /* Prevents scrollbar from covering content */
+  padding-bottom: 24px; /* Increased bottom padding for last item spacing */
+}
+.steps-sidebar .steps-list::-webkit-scrollbar {
+  width: 6px;
+}
+.steps-sidebar .steps-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+.steps-sidebar .steps-list::-webkit-scrollbar-thumb {
+  background: #d9d9d9;
+  border-radius: 3px;
+}
+[data-theme='dark'] .steps-sidebar .steps-list::-webkit-scrollbar-thumb {
+  background: #303030;
+}
+
+/* === Clean Editor Tabs Styling === */
+.editor-tabs {
+  margin-bottom: 0;
+}
+.editor-tabs .ant-tabs-nav {
+  margin: 0;
+  background: transparent !important;
+  border: none !important;
+}
+.editor-tabs .ant-tabs-tab {
+  padding: 8px 16px;
+  font-size: 13px;
+  border: none !important;
+  border-radius: 0;
+  margin-right: 0;
+  background: transparent !important;
+}
+.editor-tabs .ant-tabs-tab:hover {
+  background: transparent !important;
+}
+.editor-tabs .ant-tabs-tab.ant-tabs-tab-active {
+  background: transparent !important;
+}
+.editor-tabs .ant-tabs-tab-btn {
+  color: rgba(0, 0, 0, 0.65) !important;
+  font-weight: 400;
+}
+.editor-tabs .ant-tabs-tab:hover .ant-tabs-tab-btn {
+  color: #1890ff !important;
+}
+.editor-tabs .ant-tabs-tab.ant-tabs-tab-active .ant-tabs-tab-btn {
+  color: #1890ff !important;
+  font-weight: 500;
+}
+.editor-tabs .ant-tabs-ink-bar {
+  background: #1890ff !important;
+  height: 2px;
+}
+
+/* === Dark Mode Editor Tabs === */
+[data-theme='dark'] .editor-tabs .ant-tabs-nav {
+  background: transparent !important;
+  border: none !important;
+}
+[data-theme='dark'] .editor-tabs .ant-tabs-tab {
+  background: transparent !important;
+  border: none !important;
+}
+[data-theme='dark'] .editor-tabs .ant-tabs-tab:hover {
+  background: transparent !important;
+}
+[data-theme='dark'] .editor-tabs .ant-tabs-tab.ant-tabs-tab-active {
+  background: transparent !important;
+}
+[data-theme='dark'] .editor-tabs .ant-tabs-tab-btn {
+  color: rgba(255, 255, 255, 0.65) !important;
+}
+[data-theme='dark'] .editor-tabs .ant-tabs-tab:hover .ant-tabs-tab-btn {
+  color: #69c0ff !important;
+}
+[data-theme='dark'] .editor-tabs .ant-tabs-tab.ant-tabs-tab-active .ant-tabs-tab-btn {
+  color: #69c0ff !important;
+  font-weight: 500;
+}
+[data-theme='dark'] .editor-tabs .ant-tabs-ink-bar {
+  background: #69c0ff !important;
+  height: 2px;
+}
+
+/* === Clean Main Tabs Styling === */
+.main-tabs .ant-tabs-nav {
+  background: transparent !important;
+  border: none !important;
+}
+.main-tabs .ant-tabs-content-holder {
+  background: transparent !important;
+}
+.main-tabs .ant-tabs-content {
+  background: transparent !important;
+}
+.main-tabs .ant-tabs-tabpane {
+  background: transparent !important;
+}
+.main-tabs .ant-tabs-tab {
+  background: transparent !important;
+  border: none !important;
+  color: rgba(0, 0, 0, 0.65) !important;
+  margin-right: 0;
+  border-radius: 0;
+}
+.main-tabs .ant-tabs-tab:hover .ant-tabs-tab-btn {
+  color: #1890ff !important;
+}
+.main-tabs .ant-tabs-tab.ant-tabs-tab-active .ant-tabs-tab-btn {
+  color: #1890ff !important;
+  font-weight: 500;
+}
+.main-tabs .ant-tabs-ink-bar {
+  background: #1890ff !important;
+}
+
+/* === Dark Mode Main Tabs === */
+[data-theme='dark'] .main-tabs .ant-tabs-nav {
+  background: transparent !important;
+  border: none !important;
+}
+[data-theme='dark'] .main-tabs .ant-tabs-content {
+  background: transparent !important;
+}
+[data-theme='dark'] .main-tabs .ant-tabs-tabpane {
+  background: transparent !important;
+}
+[data-theme='dark'] .main-tabs .ant-tabs-tab {
+  background: transparent !important;
+  color: rgba(255, 255, 255, 0.65) !important;
+  border: none !important;
+}
+[data-theme='dark'] .main-tabs .ant-tabs-tab:hover .ant-tabs-tab-btn {
+  color: #69c0ff !important;
+}
+[data-theme='dark'] .main-tabs .ant-tabs-tab.ant-tabs-tab-active .ant-tabs-tab-btn {
+  color: #69c0ff !important;
+  font-weight: 500;
+}
+[data-theme='dark'] .main-tabs .ant-tabs-ink-bar {
+  background: #69c0ff !important;
+}
+
+/* === Modern Modal Styling === */
+.ant-modal-content {
+  position: relative;
+  top: 10px; /* Better vertical positioning */
+}
+.ant-modal-header {
+  padding: 16px 24px !important;
+  border-bottom: 1px solid #f0f0f0;
+}
+.ant-modal-title {
+  font-size: 18px !important;
+  font-weight: 600 !important;
+  line-height: 1.4;
+  margin: 0 !important;
+}
+.ant-modal-body {
+  padding: 24px !important;
+}
+.ant-modal-close {
+  top: 16px !important;
+  right: 16px !important;
+}
+
+/* === Dark Mode Modal Styling === */
+[data-theme='dark'] .ant-modal-content {
+  background-color: #1f1f1f !important;
+  padding: 0 !important;
+  top: 10px; /* Better vertical positioning */
+}
+[data-theme='dark'] .ant-modal-header {
+  background-color: #262626 !important;
+  border-bottom: 1px solid #303030 !important;
+  padding: 16px 24px !important;
+}
+[data-theme='dark'] .ant-modal-title {
+  color: #d0d0d0 !important;
+  font-size: 18px !important;
+  font-weight: 600 !important;
+  line-height: 1.4;
+  margin: 0 !important;
+}
+[data-theme='dark'] .ant-modal-close-x {
+  color: #d0d0d0 !important;
+}
+[data-theme='dark'] .ant-modal-body {
+  background-color: #141414 !important;
+  padding: 24px !important;
+}
+
+/* === Dark Mode Form Elements === */
+[data-theme='dark'].ant-modal .ant-form {
+  background-color: transparent !important;
+}
+[data-theme='dark'].ant-modal .ant-card {
+  background-color: #1f1f1f !important;
+  border-color: #303030 !important;
+}
+[data-theme='dark'].ant-modal .ant-card .ant-card-head {
+  background-color: #303030 !important;
+  border-bottom: 1px solid #303030 !important;
+}
+[data-theme='dark'].ant-modal .ant-card .ant-card-body {
+  background-color: #1f1f1f !important;
+}
+[data-theme='dark'].ant-modal .ant-card .ant-card-head-title {
+  color: #e6e6e6 !important;
+  font-weight: 600;
+}
+
+/* === Dark Mode General Fixes === */
+[data-theme='dark'].ant-modal * {
+  border-color: #303030;
+}
+[data-theme='dark'].ant-modal .ant-row {
+  background-color: transparent !important;
+}
+[data-theme='dark'].ant-modal .ant-col {
+  background-color: transparent !important;
+}
+
+/* === Modal Wrapper Dark Mode === */
+[data-theme='dark'] .ant-modal-mask {
+  background-color: rgba(0, 0, 0, 0.7) !important;
+}
+[data-theme='dark'] .ant-modal-wrap {
+  background-color: transparent !important;
+}
+
+/* === Clean Universal Ant Tabs Dark Mode Styling === */
+[data-theme='dark'] .ant-tabs {
+  color: rgba(255, 255, 255, 0.85) !important;
+  background: transparent !important;
+}
+[data-theme='dark'] .ant-tabs .ant-tabs-nav {
+  background: transparent !important;
+  border: none !important;
+}
+[data-theme='dark'] .ant-tabs .ant-tabs-nav-wrap {
+  background: transparent !important;
+}
+[data-theme='dark'] .ant-tabs .ant-tabs-nav-list {
+  background: transparent !important;
+}
+[data-theme='dark'] .ant-tabs .ant-tabs-tab {
+  background: transparent !important;
+  border: none !important;
+  color: rgba(255, 255, 255, 0.65) !important;
+  margin-right: 0;
+}
+[data-theme='dark'] .ant-tabs .ant-tabs-tab:hover .ant-tabs-tab-btn {
+  color: #69c0ff !important;
+}
+[data-theme='dark'] .ant-tabs .ant-tabs-tab.ant-tabs-tab-active .ant-tabs-tab-btn {
+  color: #69c0ff !important;
+  font-weight: 500;
+}
+[data-theme='dark'] .ant-tabs .ant-tabs-tab-btn {
+  color: inherit !important;
+}
+[data-theme='dark'] .ant-tabs .ant-tabs-ink-bar {
+  background: #69c0ff !important;
+}
+[data-theme='dark'] .ant-tabs .ant-tabs-content-holder {
+  background: transparent !important;
+}
+[data-theme='dark'] .ant-tabs .ant-tabs-content {
+  background: transparent !important;
+}
+[data-theme='dark'] .ant-tabs .ant-tabs-tabpane {
+  background: transparent !important;
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+[data-theme='dark'] .ant-tabs .ant-tabs-nav-operations {
+  background: transparent !important;
+}
+
+/* Remove all tab variants - keep clean minimal styling */
+
+/* === Clean Modern Light Mode Scrollbar Styling === */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f8f8f8;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb {
+  background: #d0d0d0;
+  border-radius: 3px;
+  border: none;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #bbb;
+}
+::-webkit-scrollbar-thumb:active {
+  background: #999;
+}
+::-webkit-scrollbar-corner {
+  background: #f8f8f8;
+}
+
+/* === Firefox Light Mode Scrollbar === */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #d0d0d0 #f8f8f8;
+}
+
+/* === Dark Mode Scrollbar Styling === */
+[data-theme='dark'] ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+[data-theme='dark'] ::-webkit-scrollbar-track {
+  background: #1a1a1a;
+  border-radius: 4px;
+}
+[data-theme='dark'] ::-webkit-scrollbar-thumb {
+  background: #444;
+  border-radius: 4px;
+  border: 1px solid #303030;
+}
+[data-theme='dark'] ::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+[data-theme='dark'] ::-webkit-scrollbar-thumb:active {
+  background: #666;
+}
+[data-theme='dark'] ::-webkit-scrollbar-corner {
+  background: #1a1a1a;
+}
+
+/* === Firefox Scrollbar Styling === */
+[data-theme='dark'] * {
+  scrollbar-width: thin;
+  scrollbar-color: #444 #1a1a1a;
+}
+
+/* === Specific Scrollbar Styling for Modal Content === */
+[data-theme='dark'] .ant-modal-body {
+  scrollbar-width: thin;
+  scrollbar-color: #444 #141414;
+}
+[data-theme='dark'] .ant-modal-body::-webkit-scrollbar {
+  width: 8px;
+}
+[data-theme='dark'] .ant-modal-body::-webkit-scrollbar-track {
+  background: #141414;
+}
+[data-theme='dark'] .ant-modal-body::-webkit-scrollbar-thumb {
+  background: #444;
+  border-radius: 4px;
+}
+[data-theme='dark'] .ant-modal-body::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* === Comprehensive Quill Editor Dark Mode Styling === */
+
+/* Quill Editor Container */
+[data-theme='dark'] .ql-container {
+  background-color: #1a1a1a !important;
+  border-color: #404040 !important;
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+
+/* Quill Editor Content Area */
+[data-theme='dark'] .ql-editor {
+  background-color: #1a1a1a !important;
+  color: rgba(255, 255, 255, 0.85) !important;
+  border: none !important;
+}
+
+[data-theme='dark'] .ql-editor.ql-blank::before {
+  color: rgba(255, 255, 255, 0.45) !important;
+  font-style: italic;
+}
+
+/* Quill Toolbar */
+[data-theme='dark'] .ql-toolbar {
+  background-color: #2a2a2a !important;
+  border-color: #404040 !important;
+}
+
+[data-theme='dark'] .ql-snow .ql-stroke {
+  stroke: rgba(255, 255, 255, 0.65) !important;
+}
+
+[data-theme='dark'] .ql-snow .ql-fill {
+  fill: rgba(255, 255, 255, 0.65) !important;
+}
+
+[data-theme='dark'] .ql-snow .ql-picker-label {
+  color: rgba(255, 255, 255, 0.65) !important;
+}
+
+/* Quill Toolbar Buttons */
+[data-theme='dark'] .ql-snow .ql-toolbar button:hover,
+[data-theme='dark'] .ql-snow .ql-toolbar button:focus {
+  background-color: rgba(105, 192, 255, 0.1) !important;
+}
+
+[data-theme='dark'] .ql-snow .ql-toolbar button.ql-active {
+  background-color: rgba(105, 192, 255, 0.2) !important;
+}
+
+[data-theme='dark'] .ql-snow .ql-toolbar button.ql-active .ql-stroke {
+  stroke: #69c0ff !important;
+}
+
+[data-theme='dark'] .ql-snow .ql-toolbar button.ql-active .ql-fill {
+  fill: #69c0ff !important;
+}
+
+/* Quill Dropdown Menus */
+[data-theme='dark'] .ql-snow .ql-picker-options {
+  background-color: #2a2a2a !important;
+  border-color: #404040 !important;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3) !important;
+}
+
+[data-theme='dark'] .ql-snow .ql-picker-item {
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+
+[data-theme='dark'] .ql-snow .ql-picker-item:hover {
+  background-color: rgba(105, 192, 255, 0.1) !important;
+  color: #69c0ff !important;
+}
+
+/* Quill Tooltips */
+[data-theme='dark'] .ql-snow .ql-tooltip {
+  background-color: #2a2a2a !important;
+  border-color: #404040 !important;
+  color: rgba(255, 255, 255, 0.85) !important;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3) !important;
+}
+
+[data-theme='dark'] .ql-snow .ql-tooltip input {
+  background-color: #1a1a1a !important;
+  border-color: #404040 !important;
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+
+[data-theme='dark'] .ql-snow .ql-tooltip input:focus {
+  border-color: #69c0ff !important;
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(105, 192, 255, 0.2) !important;
+}
+
+/* Quill Formats Group Separators */
+[data-theme='dark'] .ql-snow .ql-formats {
+  border-right-color: #404040 !important;
+}
+
+/* Quill Color Picker */
+[data-theme='dark'] .ql-snow .ql-color-picker .ql-picker-options {
+  background-color: #2a2a2a !important;
+  border-color: #404040 !important;
+}
+
+/* Quill Snow Theme Borders */
+[data-theme='dark'] .ql-snow {
+  border-color: #404040 !important;
+}
+
+/* === Scrollbar for Editor Areas === */
+[data-theme='dark'] .ql-editor::-webkit-scrollbar {
+  width: 6px;
+}
+[data-theme='dark'] .ql-editor::-webkit-scrollbar-track {
+  background: #1a1a1a;
+}
+[data-theme='dark'] .ql-editor::-webkit-scrollbar-thumb {
+  background: #444;
+  border-radius: 3px;
+}
+[data-theme='dark'] .ql-editor::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* === Scrollbar for Preview Areas === */
+[data-theme='dark'] .live-report-preview::-webkit-scrollbar,
+[data-theme='dark'] .preview-container::-webkit-scrollbar {
+  width: 6px;
+}
+[data-theme='dark'] .live-report-preview::-webkit-scrollbar-track,
+[data-theme='dark'] .preview-container::-webkit-scrollbar-track {
+  background: #1f1f1f;
+}
+[data-theme='dark'] .live-report-preview::-webkit-scrollbar-thumb,
+[data-theme='dark'] .preview-container::-webkit-scrollbar-thumb {
+  background: #444;
+  border-radius: 3px;
+}
+[data-theme='dark'] .live-report-preview::-webkit-scrollbar-thumb:hover,
+[data-theme='dark'] .preview-container::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* === Enhanced Scrollbar Styling for Report Modals === */
+[data-theme='dark'] .ant-modal-content::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+[data-theme='dark'] .ant-modal-content::-webkit-scrollbar-track {
+  background: #1a1a1a;
+  border-radius: 4px;
+}
+[data-theme='dark'] .ant-modal-content::-webkit-scrollbar-thumb {
+  background: #555;
+  border-radius: 4px;
+  border: 1px solid #333;
+}
+[data-theme='dark'] .ant-modal-content::-webkit-scrollbar-thumb:hover {
+  background: #666;
+}
+[data-theme='dark'] .ant-modal-content::-webkit-scrollbar-thumb:active {
+  background: #777;
+}
+[data-theme='dark'] .ant-modal-content::-webkit-scrollbar-corner {
+  background: #1a1a1a;
+}
+
+/* === Scrollbar for Card Content Areas === */
+[data-theme='dark'] .ant-card-body::-webkit-scrollbar {
+  width: 6px;
+}
+[data-theme='dark'] .ant-card-body::-webkit-scrollbar-track {
+  background: #1f1f1f;
+  border-radius: 3px;
+}
+[data-theme='dark'] .ant-card-body::-webkit-scrollbar-thumb {
+  background: #555;
+  border-radius: 3px;
+}
+[data-theme='dark'] .ant-card-body::-webkit-scrollbar-thumb:hover {
+  background: #666;
+}
+
+/* === Scrollbar for Tab Content === */
+[data-theme='dark'] .ant-tabs-content::-webkit-scrollbar {
+  width: 6px;
+}
+[data-theme='dark'] .ant-tabs-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+[data-theme='dark'] .ant-tabs-content::-webkit-scrollbar-thumb {
+  background: #555;
+  border-radius: 3px;
+}
+[data-theme='dark'] .ant-tabs-content::-webkit-scrollbar-thumb:hover {
+  background: #666;
+}
+
+/* === Dark Theme Inheritance === */
+[data-theme='dark'] .ant-modal-content * {
+  color: inherit;
+}
+[data-theme='dark'] .ant-modal-content .ant-typography {
+  color: #d0d0d0 !important;
+}
+[data-theme='dark'] .ant-modal-content .ant-btn-default {
+  background-color: #2a2a2a !important;
+  border-color: #444 !important;
+  color: #d0d0d0 !important;
+}
+[data-theme='dark'] .ant-modal-content .ant-btn-default:hover {
+  background-color: #404040 !important;
+  border-color: #555 !important;
+}
+.ant-upload-list-item{
+    background: transparent !important;
+}
+
+.ant-tabs{
+    background-color: transparent !important;
+
+}

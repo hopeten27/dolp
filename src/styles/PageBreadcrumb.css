@@ -1,0 +1,241 @@
+/* ============================================
+   MODERN PAGE BREADCRUMB STYLES
+   Integrated in header left side
+   ============================================ */
+
+/* Main Container */
+.modern-page-breadcrumb {
+  display: flex;
+  align-items: center;
+  padding: 0;
+  background: transparent;
+}
+
+/* Breadcrumb Navigation */
+.modern-breadcrumb-nav {
+  display: flex;
+  align-items: center;
+  font-size: 13px;
+}
+
+.modern-breadcrumb-nav .ant-breadcrumb-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modern-breadcrumb-nav .ant-breadcrumb-separator {
+  margin: 0 6px;
+  display: flex;
+  align-items: center;
+}
+
+/* Separator Icon */
+.breadcrumb-separator-icon {
+  font-size: 10px;
+  opacity: 0.5;
+  transition: all 0.2s ease;
+}
+
+/* Home Icon */
+.breadcrumb-home-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  transition: all 0.25s ease;
+}
+
+.breadcrumb-home-icon .anticon-home {
+  font-size: 14px;
+  transition: all 0.25s ease;
+}
+
+/* Breadcrumb Text */
+.breadcrumb-text {
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-weight: 500;
+  transition: all 0.25s ease;
+  white-space: nowrap;
+}
+
+/* Current Page Text */
+.breadcrumb-current-text {
+  font-weight: 600;
+}
+
+/* ============================================
+   LIGHT MODE
+   ============================================ */
+
+.modern-page-breadcrumb.light .breadcrumb-home-icon {
+  color: #6c757d;
+  background-color: transparent;
+}
+
+.modern-page-breadcrumb.light .breadcrumb-home-icon:hover {
+  color: #2c3e50;
+  background-color: rgba(44, 62, 80, 0.06);
+}
+
+.modern-page-breadcrumb.light .breadcrumb-home-icon:hover .anticon-home {
+  transform: scale(1.1);
+}
+
+.modern-page-breadcrumb.light .breadcrumb-separator-icon {
+  color: #b0b0b0;
+}
+
+.modern-page-breadcrumb.light .breadcrumb-text {
+  color: #6c757d;
+  cursor: pointer;
+}
+
+.modern-page-breadcrumb.light .breadcrumb-text:hover {
+  color: #2c3e50;
+  background-color: rgba(44, 62, 80, 0.06);
+}
+
+.modern-page-breadcrumb.light .breadcrumb-current-text {
+  color: #2c3e50;
+  background: linear-gradient(135deg, rgba(52, 152, 219, 0.1) 0%, rgba(44, 62, 80, 0.05) 100%);
+  cursor: default;
+}
+
+.modern-page-breadcrumb.light .breadcrumb-current-text:hover {
+  background: linear-gradient(135deg, rgba(52, 152, 219, 0.1) 0%, rgba(44, 62, 80, 0.05) 100%);
+  color: #2c3e50;
+}
+
+/* ============================================
+   DARK MODE
+   ============================================ */
+
+.modern-page-breadcrumb.dark .breadcrumb-home-icon {
+  color: #9ca3af;
+  background-color: transparent;
+}
+
+.modern-page-breadcrumb.dark .breadcrumb-home-icon:hover {
+  color: #3498db;
+  background-color: rgba(52, 152, 219, 0.15);
+}
+
+.modern-page-breadcrumb.dark .breadcrumb-home-icon:hover .anticon-home {
+  transform: scale(1.1);
+}
+
+.modern-page-breadcrumb.dark .breadcrumb-separator-icon {
+  color: #5a5a5a;
+}
+
+.modern-page-breadcrumb.dark .breadcrumb-text {
+  color: #9ca3af;
+  cursor: pointer;
+}
+
+.modern-page-breadcrumb.dark .breadcrumb-text:hover {
+  color: #3498db;
+  background-color: rgba(52, 152, 219, 0.15);
+}
+
+.modern-page-breadcrumb.dark .breadcrumb-current-text {
+  color: #ffffff;
+  background: linear-gradient(135deg, rgba(52, 152, 219, 0.2) 0%, rgba(52, 152, 219, 0.1) 100%);
+  cursor: default;
+}
+
+.modern-page-breadcrumb.dark .breadcrumb-current-text:hover {
+  background: linear-gradient(135deg, rgba(52, 152, 219, 0.2) 0%, rgba(52, 152, 219, 0.1) 100%);
+  color: #ffffff;
+}
+
+/* ============================================
+   HOVER EFFECTS
+   ============================================ */
+
+/* Underline animation for clickable items */
+.breadcrumb-home-item,
+.breadcrumb-parent-item {
+  position: relative;
+}
+
+.breadcrumb-home-item::after,
+.breadcrumb-parent-item::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: #3498db;
+  border-radius: 1px;
+  transition: all 0.25s ease;
+  transform: translateX(-50%);
+}
+
+.breadcrumb-home-item:hover::after,
+.breadcrumb-parent-item:hover::after {
+  width: 60%;
+}
+
+/* ============================================
+   RESPONSIVE STYLES
+   ============================================ */
+
+@media (max-width: 768px) {
+  .modern-breadcrumb-nav {
+    font-size: 11px;
+  }
+
+  .breadcrumb-home-icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .breadcrumb-home-icon .anticon-home {
+    font-size: 12px;
+  }
+
+  .breadcrumb-text {
+    padding: 2px 6px;
+    font-size: 11px;
+  }
+
+  .modern-breadcrumb-nav .ant-breadcrumb-separator {
+    margin: 0 3px;
+  }
+
+  .breadcrumb-separator-icon {
+    font-size: 8px;
+  }
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+
+.modern-breadcrumb-nav {
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Focus styles for accessibility */
+.breadcrumb-home-icon:focus-visible,
+.breadcrumb-text:focus-visible {
+  outline: 2px solid #3498db;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+

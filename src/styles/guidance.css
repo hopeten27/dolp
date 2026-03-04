@@ -1,0 +1,323 @@
+.guidance-body {
+  padding: 0 16px 16px;
+}
+
+.guidance-hero {
+  background: linear-gradient(135deg, rgba(63,81,181,0.12), rgba(33,150,243,0.10));
+  border: 1px solid rgba(63,81,181,0.15);
+  border-radius: 14px;
+  padding: 16px;
+  margin: 8px 0 16px;
+}
+
+.guidance-hero h3 {
+  margin: 0 0 6px;
+}
+
+.guidance-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.guidance-list-item {
+  transition: background-color 0.2s ease, transform 0.08s ease;
+  border-radius: 10px;
+  padding: 8px 10px;
+}
+
+.guidance-list-item:hover {
+  background-color: rgba(0,0,0,0.03);
+}
+
+[data-theme='dark'] .guidance-list-item:hover {
+  background-color: rgba(255,255,255,0.06);
+}
+
+.guidance-footer {
+  margin-top: 10px;
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+/* Dark theme refinements */
+[data-theme='dark'] .guidance-body {
+  color: #cbd5e1;
+}
+
+[data-theme='dark'] .guidance-footer {
+  opacity: 0.7;
+}
+
+.guidance-change-card {
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+[data-theme='dark'] .guidance-change-card:hover {
+  background: #24262b !important;
+  border-color: #33363b !important;
+}
+
+.changelog-major-hero {
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+[data-theme='dark'] .changelog-major-hero h3,
+[data-theme='dark'] .changelog-major-hero h4 {
+  color: #e2e8f0;
+}
+
+/* Additional readability fixes */
+[data-theme='dark'] .guidance-body .ant-divider-inner-text {
+  color: #94a3b8 !important;
+  letter-spacing: 0.5px;
+}
+
+[data-theme='dark'] .update-modal .ant-modal-title {
+  color: #f1f5f9 !important;
+}
+
+[data-theme='dark'] .update-modal .ant-modal-content {
+  color: #cbd5e1;
+}
+
+[data-theme='dark'] .guidance-change-card .text-gray-400,
+[data-theme='dark'] .guidance-change-card .text-gray-500 {
+  color: #94a3b8 !important;
+}
+
+[data-theme='dark'] .guidance-change-card p {
+  color: #cbd5e1;
+}
+
+[data-theme='dark'] .guidance-change-card h3 {
+  color: #e2e8f0;
+}
+
+/* Skeleton adjustments for dark mode */
+[data-theme='dark'] .ant-skeleton, 
+[data-theme='dark'] .ant-skeleton-content .ant-skeleton-title, 
+[data-theme='dark'] .ant-skeleton-content .ant-skeleton-paragraph > li, 
+[data-theme='dark'] .ant-skeleton-avatar, 
+[data-theme='dark'] .ant-skeleton-button, 
+[data-theme='dark'] .ant-skeleton-input, 
+[data-theme='dark'] .ant-skeleton-image {
+  background: #1e1f24 !important;
+  --ant-skeleton-color: #2a2d31;
+}
+
+[data-theme='dark'] .ant-skeleton-content .ant-skeleton-paragraph > li::after, 
+[data-theme='dark'] .ant-skeleton-content .ant-skeleton-title::after {
+  background: linear-gradient(90deg, rgba(42,45,49,0), rgba(60,64,70,0.6), rgba(42,45,49,0));
+}
+
+/* HelpCenter specific readability */
+[data-theme='dark'] .helpcenter-drawer .ant-tabs-nav .ant-tabs-tab-btn {
+  color: #e2e8f0;
+}
+[data-theme='dark'] .helpcenter-drawer .ant-tabs-ink-bar {
+  background: #6366f1;
+}
+[data-theme='dark'] .helpcenter-drawer .ant-empty-description {
+  color: #94a3b8;
+}
+[data-theme='dark'] .helpcenter-drawer .ant-btn-link, 
+[data-theme='dark'] .changelog-drawer .ant-btn-link {
+  color: #60a5fa;
+}
+[data-theme='dark'] .helpcenter-drawer .ant-btn-link:hover, 
+[data-theme='dark'] .changelog-drawer .ant-btn-link:hover {
+  color: #93c5fd;
+}
+
+.changelog-hero {
+  background: linear-gradient(135deg, rgba(76,175,80,0.12), rgba(33,150,243,0.10));
+  border: 1px solid rgba(76,175,80,0.18);
+  border-radius: 14px;
+  padding: 14px;
+  margin: 0 0 12px;
+}
+
+.timeline-item {
+  border-radius: 10px;
+  padding: 6px 8px;
+}
+
+.timeline-item:hover {
+  background-color: rgba(0,0,0,0.03);
+}
+
+[data-theme='dark'] .timeline-item:hover {
+  background-color: rgba(255,255,255,0.06);
+}
+
+/* While the Antd Tour mask is visible, minimize layout shakes by pausing transitions */
+.ant-tour-mask + div, /* sibling content container in many layouts */
+.ant-tour-mask ~ * {
+  transition: none !important;
+}
+
+/* Also pause animations and hover transforms that could move targets under the mask */
+body.ant-tour-open *,
+body .ant-tour-open * {
+  animation: none !important;
+}
+
+/* Optional: reduce header/sidebar hover motion during tour */
+.sidebar-menu .ant-menu-item:hover,
+.header-icon:hover,
+.guidance-list-item:hover {
+  transform: none !important;
+}
+
+/* During tour, freeze header icon motion to avoid jitter around help/profile */
+.ant-tour-open .header-icon,
+.ant-tour-open #tour-header-help,
+.ant-tour-open #tour-header-profile,
+.ant-tour-open #tour-header-bell,
+.ant-tour-open #tour-header-changelog,
+.ant-tour-open #tour-header-theme,
+.ant-tour-open #tour-header-search {
+  transition: none !important;
+}
+
+.ant-tour-open .header-avatar,
+.ant-tour-open .ant-badge,
+.ant-tour-open .ant-badge-dot {
+  transition: none !important;
+}
+
+/* Numeric indicator style for the Tour */
+.tour-number-indicator {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(0,0,0,0.06);
+  color: #1f2937;
+}
+[data-theme='dark'] .tour-number-indicator {
+  background: rgba(255, 255, 255, 0.12);
+  color: #e5e7eb;
+}
+
+/* Dark mode enhancements for AntD Tour */
+[data-theme='dark'] .guidance-tour .ant-tour-inner {
+  background: #1f2937 !important; /* slate-800 */
+  color: #e5e7eb !important;      /* gray-200 */
+  border: 1px solid #374151;       /* slate-700 */
+}
+
+[data-theme='dark'] .guidance-tour .ant-tour-header .ant-tour-title {
+  color: #f3f4f6 !important; /* gray-100 */
+}
+
+[data-theme='dark'] .guidance-tour .ant-tour-description {
+  color: #d1d5db !important; /* gray-300 */
+}
+
+[data-theme='dark'] .guidance-tour .ant-tour-footer .ant-tour-buttons button {
+  background: #2563eb;  /* blue-600 */
+  border-color: #2563eb;
+  color: #f9fafb;
+}
+
+[data-theme='dark'] .guidance-tour .ant-tour-footer .ant-tour-buttons button.ant-btn-link,
+[data-theme='dark'] .guidance-tour .ant-tour-footer .ant-tour-buttons button.ant-btn-text {
+  background: transparent !important;
+  border-color: transparent !important;
+  color: #93c5fd !important; /* light blue text for visibility */
+}
+[data-theme='dark'] .guidance-tour .ant-tour-footer .ant-tour-buttons .ant-btn-link > span,
+[data-theme='dark'] .guidance-tour .ant-tour-footer .ant-tour-buttons .ant-btn-text > span {
+  color: #93c5fd !important;
+}
+[data-theme='dark'] .guidance-tour .ant-tour-footer .ant-tour-buttons button.ant-btn-link:hover,
+[data-theme='dark'] .guidance-tour .ant-tour-footer .ant-tour-buttons button.ant-btn-text:hover {
+  color: #bfdbfe !important; /* lighter on hover */
+  background: rgba(255,255,255,0.06) !important;
+}
+[data-theme='dark'] .guidance-tour .ant-tour-footer .ant-tour-buttons .ant-btn-link:hover > span,
+[data-theme='dark'] .guidance-tour .ant-tour-footer .ant-tour-buttons .ant-btn-text:hover > span {
+  color: #bfdbfe !important;
+}
+[data-theme='dark'] .guidance-tour .ant-tour-footer .ant-tour-buttons .ant-btn-link[disabled],
+[data-theme='dark'] .guidance-tour .ant-tour-footer .ant-tour-buttons .ant-btn-text[disabled] {
+  color: #64748b !important; /* slate-500 for disabled */
+}
+[data-theme='dark'] .guidance-tour .ant-tour-footer .ant-tour-buttons .ant-btn-link[disabled] > span,
+[data-theme='dark'] .guidance-tour .ant-tour-footer .ant-tour-buttons .ant-btn-text[disabled] > span {
+  color: #64748b !important;
+}
+[data-theme='dark'] .guidance-tour .ant-tour-footer .ant-tour-buttons button.ant-btn-link:focus-visible,
+[data-theme='dark'] .guidance-tour .ant-tour-footer .ant-tour-buttons button.ant-btn-text:focus-visible {
+  outline: 2px solid #60a5fa;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+[data-theme='dark'] .guidance-tour .ant-tour-footer .ant-tour-buttons button.ant-btn-default {
+  background: #111827; /* even darker slate */
+  border-color: #e5e7eb; /* light border */
+  color: #fff;           /* pure white text */
+}
+
+[data-theme='dark'] .guidance-tour .ant-tour-arrow {
+  background: #1f2937 !important;
+}
+
+/* Make the close (X) icon visible in dark mode */
+[data-theme='dark'] .guidance-tour .ant-tour-close {
+  color: #e5e7eb !important; /* light gray */
+}
+[data-theme='dark'] .guidance-tour .ant-tour-close:hover {
+  color: #ffffff !important;
+  background: rgba(255,255,255,0.08);
+  border-radius: 6px;
+}
+[data-theme='dark'] .guidance-tour .ant-tour-close .anticon {
+  color: inherit;
+}
+[data-theme='dark'] .guidance-tour .ant-tour-close svg {
+  color: inherit;
+  fill: currentColor;
+}
+
+/* Slightly dim mask in dark mode for better contrast */
+[data-theme='dark'] .ant-tour .ant-tour-mask {
+  background-color: rgba(0, 0, 0, 0.5) !important;
+}
+
+/* Light mode mask refinement for better focus */
+.ant-tour .ant-tour-mask {
+  background-color: rgba(0, 0, 0, 0.35) !important;
+}
+
+/* Smooth spotlight transition */
+.guidance-tour .ant-tour-mask, .guidance-tour .ant-tour-arrow, .guidance-tour .ant-tour-inner {
+  transition: background-color 120ms ease, box-shadow 120ms ease, transform 120ms ease !important;
+}
+
+/* Typography polish */
+.guidance-tour .ant-tour-header .ant-tour-title {
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+.guidance-tour .ant-tour-description {
+  line-height: 1.55;
+}
+
+/* Footer spacing and button layout */
+.guidance-tour .ant-tour-footer {
+  padding-top: 8px;
+}
+.guidance-tour .ant-tour-footer .ant-tour-buttons {
+  gap: 8px;
+}
+
+/* Accessible focus ring for step targets while touring */
+.ant-tour-open [id^="tour-"]:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+  border-radius: 6px;
+}

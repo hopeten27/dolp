@@ -1,0 +1,138 @@
+/* Modal styling */
+.incident-modal .ant-modal-content {
+  transition: all 0.3s ease;
+}
+
+/* Form element styling */
+.incident-modal .ant-form-item-label > label {
+  font-weight: 500;
+}
+
+.incident-modal .ant-input,
+.incident-modal .ant-select-selector,
+.incident-modal .ant-picker,
+.incident-modal .ant-input-number,
+.incident-modal .ant-input-textarea {
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.incident-modal .ant-input:hover,
+.incident-modal .ant-select-selector:hover,
+.incident-modal .ant-picker:hover,
+.incident-modal .ant-input-number:hover,
+.incident-modal .ant-input-textarea:hover {
+  border-color: #1890ff;
+}
+
+.incident-modal .ant-input:focus,
+.incident-modal .ant-select-selector:focus,
+.incident-modal .ant-picker-focused,
+.incident-modal .ant-input-number-focused,
+.incident-modal .ant-input-textarea-focused {
+  border-color: #1890ff;
+  box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.2);
+}
+
+/* Button styling */
+.incident-modal .ant-btn {
+  border-radius: 6px;
+  transition: all 0.3s ease;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.incident-modal .ant-btn-primary {
+  background: linear-gradient(135deg, #1890ff, #0050b3);
+  border: none;
+  box-shadow: 0 2px 8px rgba(24, 144, 255, 0.35);
+}
+
+.incident-modal .ant-btn-primary:hover {
+  background: linear-gradient(135deg, #40a9ff, #096dd9);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(24, 144, 255, 0.5);
+}
+
+/* Dark mode specific styles */
+.dark-mode.incident-modal .ant-form-item-label > label {
+  color: #d0d0d0;
+}
+
+.dark-mode.incident-modal .ant-input,
+.dark-mode.incident-modal .ant-select-selector,
+.dark-mode.incident-modal .ant-picker,
+.dark-mode.incident-modal .ant-input-number,
+.dark-mode.incident-modal .ant-input-textarea {
+  background-color: #121212;
+  border-color: #303030;
+  color: #d0d0d0;
+}
+
+.dark-mode.incident-modal .ant-input::placeholder,
+.dark-mode.incident-modal .ant-select-selection-placeholder,
+.dark-mode.incident-modal .ant-picker-input > input::placeholder {
+  color: #808080;
+}
+
+.dark-mode.incident-modal .ant-input:hover,
+.dark-mode.incident-modal .ant-select-selector:hover,
+.dark-mode.incident-modal .ant-picker:hover,
+.dark-mode.incident-modal .ant-input-number:hover,
+.dark-mode.incident-modal .ant-input-textarea:hover {
+  border-color: #177ddc;
+}
+
+.dark-mode.incident-modal .ant-input:focus,
+.dark-mode.incident-modal .ant-select-selector:focus,
+.dark-mode.incident-modal .ant-picker-focused,
+.dark-mode.incident-modal .ant-input-number-focused,
+.dark-mode.incident-modal .ant-input-textarea-focused {
+  border-color: #177ddc;
+  box-shadow: 0 0 0 2px rgba(23, 125, 220, 0.2);
+}
+
+/* Dark mode button styling */
+.dark-mode.incident-modal .ant-btn-primary {
+  background: linear-gradient(135deg, #177ddc, #0050b3);
+  border: none;
+  box-shadow: 0 2px 8px rgba(23, 125, 220, 0.35);
+}
+
+.dark-mode.incident-modal .ant-btn-primary:hover {
+  background: linear-gradient(135deg, #1890ff, #096dd9);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(23, 125, 220, 0.5);
+}
+
+/* Fix for autofill background in dark mode */
+.dark-mode.incident-modal input:-webkit-autofill,
+.dark-mode.incident-modal input:-webkit-autofill:hover,
+.dark-mode.incident-modal input:-webkit-autofill:focus,
+.dark-mode.incident-modal input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 30px #2a2a2a inset !important;
+  -webkit-text-fill-color: #d0d0d0 !important;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+/* Animation for modal appearance */
+.incident-modal.ant-modal {
+  transform-origin: center top;
+  animation: modalZoomIn 0.3s ease-out forwards;
+}
+.ant-input {
+  background-color: #ffffff00;
+}
+
+@keyframes modalZoomIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

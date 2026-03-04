@@ -1,0 +1,106 @@
+/* Define theme variables (light mode default) */
+:root {
+  --background-primary: #f8f9fc;
+  --background-secondary: white;
+  --background-tertiary: #f8f9fc;
+  --background-hover: #f0f2ff;
+  --text-primary: #1a237e;
+  --text-secondary: #666;
+  --text-tertiary: #999;
+  --border-color: #eef0f7;
+  --shadow-color: rgba(0, 0, 0, 0.06);
+  --tag-error-bg: #fff2f0;
+  --tag-error-text: #ff4d4f;
+  --tag-warning-bg: #fffbe6;
+  --tag-warning-text: #faad14;
+  --tag-success-bg: #f6ffed;
+  --tag-success-text: #52c41a;
+  --tag-processing-bg: #e6f7ff;
+  --tag-processing-text: #1890ff;
+  --button-primary-bg: #4a90e2;
+  --button-primary-border: #4a90e2;
+  --button-primary-hover-bg: #357abd;
+  --button-primary-hover-border: #357abd;
+}
+
+/* Dark mode overrides */
+.dark-mode {
+  --background-primary: #1a1a1a;
+  --background-secondary: #2a2a2a;
+  --background-tertiary: #333333;
+  --background-hover: #3a3a3a;
+  --text-primary: #e0e0e0;
+  --text-secondary: #b0b0b0;
+  --text-tertiary: #888888;
+  --border-color: #444444;
+  --shadow-color: rgba(255, 255, 255, 0.1);
+  --tag-error-bg: #4a1c1e;
+  --tag-error-text: #ff7875;
+  --tag-warning-bg: #4a3f1c;
+  --tag-warning-text: #ffc107;
+  --tag-success-bg: #1c4a1c;
+  --tag-success-text: #95de64;
+  --tag-processing-bg: #1c3f4a;
+  --tag-processing-text: #69c0ff;
+  --button-primary-bg: #5a9cf3;
+  --button-primary-border: #5a9cf3;
+  --button-primary-hover-bg: #4687d8;
+  --button-primary-hover-border: #4687d8;
+}
+
+.add-incident-modal .ant-modal-content {
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px var(--shadow-color);
+  background: var(--background-primary);
+}
+
+.add-incident-modal .ant-modal-header {
+  /* background: linear-gradient(135deg, var(--button-primary-bg) 0%, var(--button-primary-hover-bg) 100%); */
+  background:var(--background-hover)  ;
+  border-bottom: none;
+  padding: 20px 24px;
+  border-radius: 16px 16px 0 0;
+}
+
+.add-incident-modal .ant-modal-title {
+  color: var(--text-primary);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+
+
+.add-incident-modal .ant-modal-body {
+  padding: 24px !important;
+  background: var(--background-primary);
+}
+
+.add-incident-modal .ant-modal-close-x {
+  color: var(--text-primary);
+  font-size: 16px;
+  transition: color 0.3s ease;
+  background-color: var(--background-primary);
+}
+
+.add-incident-modal .ant-modal-close-x:hover {
+  color: var(--text-primary);
+}
+
+
+/* Override placeholder text color */
+.add-incident-modal .ant-input::placeholder,
+.add-incident-modal .ant-select-selection-placeholder,
+.add-incident-modal .ant-textarea::placeholder,
+.add-incident-modal .ant-datePicker::placeholder
+{
+  color: var(--text-tertiary) !important;
+}
+
+.dark-mode .add-incident-modal .ant-input::placeholder,
+.dark-mode .add-incident-modal .ant-select-selection-placeholder,
+.dark-mode .add-incident-modal .ant-textarea::placeholder,
+.dark-mode .add-incident-modal .ant-datePicker::placeholder  {
+  color: var(--text-tertiary) !important;
+}
